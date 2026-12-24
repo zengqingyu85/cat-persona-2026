@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晒出你的年度猫格 · 6 道题认领你的猫</title>
+<style>
+:root{
+  --paper:#FDF8F0; --card:#FFFCF6; --ink:#312B26; --ink2:#74685D;
+  --coral:#EF7B5B; --coral-soft:#FCE3D8; --butter:#F2D584; --butter-soft:#FBF2D6;
+  --mint:#76B39A; --line:#E8D8C2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background-image:radial-gradient(rgba(170,145,115,.18) 1.3px,transparent 1.3px);
+  background-size:26px 26px;padding:24px 16px 64px}
+.serif{font-family:"STSong","Noto Serif SC","Songti SC","SimSun",serif}
+.page{max-width:620px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:14px}
+.topbar a{color:var(--ink);text-decoration:none;font-weight:700;background:var(--card);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.hero{position:relative;padding:18px 4px 22px;text-align:left}
+.washi{display:inline-block;padding:4px 14px;background:repeating-linear-gradient(135deg,#F3A58E,#F3A58E 8px,#F8C4B1 8px,#F8C4B1 16px);color:#6D3A2A;font-size:12px;font-weight:800;border-radius:3px;transform:rotate(-3deg);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.washi.mint{background:repeating-linear-gradient(135deg,#9FCDB9,#9FCDB9 8px,#CBE6D9 8px,#CBE6D9 16px);color:#2C5847;transform:rotate(4deg)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:14px 0 10px;font-weight:900;letter-spacing:-.02em}
+.lead{font-size:14px;line-height:1.8;color:var(--ink2);margin:0;max-width:520px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 16px 38px rgba(122,90,58,.09);transition:.2s}
+.tape-center{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);width:110px;height:26px;background:repeating-linear-gradient(135deg,#9FCDB9,#9FCDB9 8px,#CBE6D9 8px,#CBE6D9 16px);border-radius:3px;opacity:.9}
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--ink2)}
+.dots{display:flex;gap:5px}
+.dot{width:8px;height:8px;border-radius:99px;background:#EBDCC8}
+.dot.on{background:var(--coral);width:22px}
+.q-row{display:flex;align-items:center;gap:18px;margin:22px 0 24px}
+.q-cat{width:104px;height:104px;flex:none;background:#FBF3E6;border:1px solid #E8D7C1;border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(120,85,50,.08)}
+.q-cat img{width:100%;height:100%;object-fit:contain;display:block}
+.q-title{flex:1;font-size:19px;font-weight:800;line-height:1.45}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);transition:transform .12s,background .18s,border-color .18s}
+.opt:hover{transform:translateY(-2px);border-color:var(--coral)}
+.opt .mark{width:26px;height:26px;flex:none;border-radius:50%;background:#F5E7D3;color:#9B6A4A;font-size:12px;font-weight:900;display:grid;place-items:center}
+.opt.sel{background:var(--coral-soft);border-color:var(--coral)}
+.opt.sel .mark{background:var(--coral);color:#fff}
+.result{display:flex;flex-direction:column;align-items:center;text-align:center}
+.polaroid{background:#fff;padding:12px;border-radius:22px;box-shadow:0 12px 28px rgba(100,75,50,.12);width:min(250px,66vw);transform:rotate(-2deg);margin-top:8px}
+.polaroid img{width:100%;aspect-ratio:1;display:block;border-radius:14px;background:#FBF3E6}
+.r-name{font-size:32px;font-weight:900;margin:18px 0 6px}
+.alias{background:var(--coral-soft);color:#B85336;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px}
+.tagline{font-size:17px;font-weight:800;margin:18px 0 6px}
+.impression{font-size:14px;color:var(--ink2);margin:0 0 14px}
+.kws{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kw{background:var(--butter-soft);color:#8A6435;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.btn{border-radius:999px;padding:12px 24px;font-weight:800;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.sec-title{margin:38px 0 4px;font-size:20px;font-weight:900}
+.sec-sub{margin:0 0 16px;font-size:12px;color:var(--ink2)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.g-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(122,90,58,.05)}
+.g-card:hover{transform:translateY(-4px)}
+.g-card.active{border-color:var(--coral);background:#FFF5EF}
+.g-card img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#FBF3E6;border-radius:13px}
+.g-name{font-weight:900;font-size:15px;margin-top:8px;text-align:center}
+.g-alias{font-size:11px;font-weight:800;color:#C15E40;text-align:center;margin-top:2px}
+.g-kw{font-size:10px;color:var(--ink2);text-align:center;margin-top:4px}
+.foot{text-align:center;font-size:11px;color:#A29484;margin-top:32px;line-height:1.8}
+@media(min-width:680px){.gallery{grid-template-columns:repeat(4,1fr)}}
+@keyframes pop{0%{transform:scale(.9);opacity:.4}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .28s ease-out}
+</style>
+<link rel="icon" href="../favicon.ico">
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a href="../">← 返回 2026 猫格目录</a><span>趣味测试 · 仅供娱乐</span></div>
+  <div class="hero">
+    <span class="washi">2026 · 年度猫格手帐</span>
+    <h1 class="serif">晒出你的年度猫格 🐾</h1>
+    <p class="lead">6 道题，认领属于你的那一只猫：稳得住的英短、不好惹的狸花、温柔的布偶，还是自带松弛感的暹罗？答完还能下载专属猫格卡片。</p>
+  </div>
+
+  <div id="stage"></div>
+
+  <h3 class="sec-title serif">8 种年度猫格图鉴</h3>
+  <p class="sec-sub">点开任意一只，可以直接查看它的猫格卡片</p>
+  <div class="gallery" id="gallery"></div>
+  <div class="foot">手帐水彩贴纸 · 2026 年度猫格<br>灵感来自真实的「继续任务」与温柔追问</div>
+</div>
+
+<script>
+const CATS = [
+  {id:'british',name:'英短蓝猫',alias:'情绪稳定担当',tagline:'风再大，也先喝完这杯茶',impression:'你不是不慌，是早把节奏攥在手里了。',keywords:['稳得住','不内耗','按节奏来'],color:'#DDE7EE'},
+  {id:'lihua',name:'中华狸花猫',alias:'不好惹的实力派',tagline:'别问行不行，直接看结果',impression:'自己找路，还能顺手把路铺成一条产线。',keywords:['能扛','机敏','不好惹'],color:'#F6E0D2'},
+  {id:'ragdoll',name:'布偶猫',alias:'温柔靠谱派',tagline:'把难搞的事，做得软软的',impression:'有分寸的温柔，是这年头最稀缺的靠谱。',keywords:['耐心','体面','有分寸'],color:'#EFE6F3'},
+  {id:'siamese',name:'暹罗猫',alias:'自带松弛感',tagline:'边聊边办，事儿就这么成了',impression:'看着随性，关键时候一次都没掉过链子。',keywords:['话密','反应快','松弛'],color:'#FBF0D8'},
+  {id:'orange',name:'橘猫',alias:'乐天效率派',tagline:'先吃饱，再解决',impression:'不把事想复杂，日子反倒过得特别顺。',keywords:['好胃口','不纠结','自带喜感'],color:'#FCE3C4'},
+  {id:'maine',name:'缅因猫',alias:'全能扛把子',tagline:'一整年的活，一口气全接住',impression:'体积大、心也大，硬仗交给你总让人安心。',keywords:['大格局','长续航','护短'],color:'#E5EBDD'},
+  {id:'cow',name:'奶牛猫',alias:'显眼包戏精',tagline:'正经不过三秒，创意一秒到位',impression:'别人按部就班，你偏能整出让人记住的那一下。',keywords:['脑洞','反差萌','不按套路'],color:'#E8E6E4'},
+  {id:'silver',name:'银渐层',alias:'精致细节控',tagline:'差两像素，也得重来',impression:'对细节的较真，本身就是一种审美。',keywords:['审美在线','较真','对齐癖'],color:'#E7ECF0'},
+];
+const QUESTIONS = [
+  {title:'突然来了一个很急的活，第一反应？',options:[{t:'先泡杯茶，拆成三行清单',s:{british:2,ragdoll:1}},{t:'直接开干，边做边调',s:{lihua:2,maine:1}},{t:'先问清到底要什么，怕返工',s:{silver:2,siamese:1}}]},
+  {title:'有人交来一版「差不多就行」？',options:[{t:'先看整体，差不多就过',s:{orange:2,british:1}},{t:'不行，对齐和细节再抠一轮',s:{silver:2,lihua:1}},{t:'温柔提两句，顺手帮它补好',s:{ragdoll:2,maine:1}}]},
+  {title:'忙到深夜，还剩一点没收尾？',options:[{t:'收干净再睡，不然惦记',s:{lihua:2,silver:1}},{t:'一口气全接住，今晚完结',s:{maine:2,lihua:1}},{t:'先撂下，明天精神好了再说',s:{siamese:2,orange:1}}]},
+  {title:'朋友或搭子卡住了，你怎么出现？',options:[{t:'稳稳一句「别急，一步步来」',s:{british:2,ragdoll:1}},{t:'先甩个脑洞，把气氛搅活',s:{cow:2,siamese:1}},{t:'直接上手，顺手把工具搭好',s:{maine:2,lihua:1}}]},
+  {title:'做一件很在意的事，最不能忍？',options:[{t:'反复返工却没个准信',s:{silver:2,british:1}},{t:'被框住，完全不能自己发挥',s:{cow:2,siamese:1}},{t:'明明能一次做好，却敷衍',s:{lihua:2,ragdoll:1}}]},
+  {title:'年底回头看，哪句最像你？',options:[{t:'没被什么打乱，稳稳走完',s:{british:2,orange:1}},{t:'硬仗没少打，居然全扛下来了',s:{maine:2,lihua:1}},{t:'折腾归折腾，快乐也是真快乐',s:{cow:2,siamese:1}}]},
+];
+const IMG = id => `assets/cats/${id}.webp`;
+
+let phase = 'quiz', qIndex = 0, answers = [], selected = null, resultCat = CATS[1];
+
+function resolveCat(ans){
+  const totals = {}; CATS.forEach(c=>totals[c.id]=0);
+  ans.forEach((c,i)=>{ const op = QUESTIONS[i]?.options[c]; if(!op) return;
+    Object.keys(op.s).forEach(k=>totals[k]+=op.s[k]); });
+  let best = 'lihua'; CATS.forEach(c=>{ if(totals[c.id]>totals[best]) best=c.id; });
+  return CATS.find(c=>c.id===best);
+}
+
+function render(){
+  const stage = document.getElementById('stage');
+  document.querySelectorAll('.g-card').forEach(el=>el.classList.toggle('active', phase==='result' && el.dataset.id===resultCat.id));
+  if(phase==='quiz'){
+    const q = QUESTIONS[qIndex];
+    stage.innerHTML = `<div class="card">
+      <div class="progress-row"><span>第 ${qIndex+1} / ${QUESTIONS.length} 题 · 年度猫格</span><div class="dots">${QUESTIONS.map((_,i)=>`<span class="dot${i<=qIndex?' on':''}"></span>`).join('')}</div></div>
+      <div class="q-row"><div class="q-cat"><img src="${IMG(CATS[qIndex%CATS.length].id)}" alt="候补猫"></div><div class="q-title">${q.title}</div></div>
+      <div class="opts">${q.options.map((o,i)=>`<button class="opt${selected===i?' sel':''}" data-i="${i}"><span class="mark">${String.fromCharCode(65+i)}</span><span>${o.t}</span></button>`).join('')}</div>
+    </div>`;
+    stage.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+      if(selected!==null) return;
+      selected = +btn.dataset.i;
+      const next = [...answers]; next[qIndex] = selected;
+      btn.classList.add('sel');
+      setTimeout(()=>{
+        answers = next; selected = null;
+        if(qIndex+1 < QUESTIONS.length){ qIndex++; } else { resultCat = resolveCat(next); phase = 'result'; }
+        render();
+      }, 220);
+    }));
+  } else {
+    stage.innerHTML = `<div class="card result pop">
+      <div class="tape-center"></div>
+      <div class="polaroid"><img src="${IMG(resultCat.id)}" alt="${resultCat.name}"></div>
+      <div class="r-name serif">${resultCat.name}</div>
+      <span class="alias">${resultCat.alias}</span>
+      <div class="tagline">「${resultCat.tagline}」</div>
+      <p class="impression">${resultCat.impression}</p>
+      <div class="kws">${resultCat.keywords.map(k=>`<span class="kw">${k}</span>`).join('')}</div>
+      <div class="actions">
+        <button class="btn" id="retry">再测一次</button>
+        <button class="btn primary" id="saveCard">保存猫格卡片</button>
+      </div>
+    </div>`;
+    document.getElementById('retry').addEventListener('click',()=>{ answers=[];qIndex=0;selected=null;phase='quiz';render(); window.scrollTo({top:0,behavior:'smooth'}); });
+    document.getElementById('saveCard').addEventListener('click',savePoster);
+  }
+}
+
+function renderGallery(){
+  const g = document.getElementById('gallery');
+  g.innerHTML = CATS.map(c=>`<div class="g-card" data-id="${c.id}"><img src="${IMG(c.id)}" alt="${c.name}"><div class="g-name">${c.name}</div><div class="g-alias">${c.alias}</div><div class="g-kw">${c.keywords.join(' · ')}</div></div>`).join('');
+  g.querySelectorAll('.g-card').forEach(el=>el.addEventListener('click',()=>{
+    resultCat = CATS.find(c=>c.id===el.dataset.id); phase = 'result'; render();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+}
+
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.closePath();ctx.fill();}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+  let line='',yy=y;
+  for(const ch of text){ if(ctx.measureText(line+ch).width>maxWidth){ctx.fillText(line,x,yy);line=ch;yy+=lineHeight;} else line+=ch; }
+  if(line) ctx.fillText(line,x,yy);
+  return yy;
+}
+function savePoster(){
+  const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 1200;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FDF8F0'; ctx.fillRect(0,0,900,1200);
+  ctx.fillStyle = 'rgba(170,145,115,.2)'; for(let y=24;y<1200;y+=32) for(let x=24;x<900;x+=32) ctx.fillRect(x,y,2,2);
+  // washi tapes
+  ctx.save(); ctx.translate(150,85); ctx.rotate(-0.12); ctx.fillStyle='rgba(242,213,132,.9)'; ctx.fillRect(-95,-16,190,32); ctx.restore();
+  ctx.save(); ctx.translate(760,85); ctx.rotate(0.1); ctx.fillStyle='rgba(118,179,154,.75)'; ctx.fillRect(-95,-16,190,32); ctx.restore();
+  ctx.fillStyle = '#312B26'; ctx.textAlign = 'center';
+  ctx.font = 'bold 52px "STSong","Songti SC","SimSun",serif'; ctx.fillText('我的年度猫格', 450, 130);
+  ctx.font = '24px "Microsoft YaHei",sans-serif'; ctx.fillStyle='#8A7A6B'; ctx.fillText('2026 · 手帐贴纸纪念卡', 450, 174);
+  // frame
+  ctx.save(); ctx.translate(450,510); ctx.rotate(-0.025);
+  ctx.fillStyle = '#FFFFFF'; roundRect(ctx,-235,-235,470,470,28);
+  ctx.fillStyle = resultCat.color; roundRect(ctx,-218,-218,436,436,20);
+  const img = new Image(); img.src = IMG(resultCat.id);
+  img.onload = () => {
+    ctx.drawImage(img,-205,-205,410,410);
+    ctx.restore();
+    ctx.fillStyle = '#312B26'; ctx.font = '900 64px "STSong","Songti SC","SimSun",serif'; ctx.fillText(resultCat.name, 450, 835);
+    ctx.fillStyle = '#EF7B5B'; roundRect(ctx, 300, 864, 300, 44, 22);
+    ctx.fillStyle = '#FFF'; ctx.font = 'bold 26px "Microsoft YaHei",sans-serif'; ctx.fillText(resultCat.alias, 450, 895);
+    ctx.fillStyle = '#312B26'; ctx.font = 'bold 30px "Microsoft YaHei",sans-serif'; ctx.fillText('「'+resultCat.tagline+'」', 450, 972);
+    ctx.fillStyle = '#74685D'; ctx.font = '24px "Microsoft YaHei",sans-serif'; ctx.fillText(resultCat.keywords.join('  ·  '), 450, 1030);
+    ctx.fillStyle = '#A29484'; ctx.font = '20px "Microsoft YaHei",sans-serif'; ctx.fillText('2026 年度猫格 · 晒出你的那一只', 450, 1140);
+    const a = document.createElement('a'); a.download = `年度猫格-${resultCat.name}.png`; a.href = canvas.toDataURL('image/png'); a.click();
+  };
+}
+
+renderGallery();
+render();
+</script>
+</body>
+</html>

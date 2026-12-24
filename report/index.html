@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年度猫格报告 · 你与 OpenCode 的这一年</title>
+<style>
+:root{
+  --paper:#FDF8F0; --paper2:#F7EFE3; --ink:#2E2A26; --ink2:#6B6055;
+  --coral:#EF7B5B; --coral-soft:#FCE3D8; --apricot:#F5B980;
+  --mint:#76B39A; --mint-soft:#DFF0E7; --sky:#86AED2; --sky-soft:#E2EDF7;
+  --lav:#B29BCF; --lav-soft:#ECE4F6; --butter:#F2D584; --butter-soft:#FBF2D6;
+  --line:rgba(46,42,38,.12); --shadow:0 18px 50px rgba(84,64,44,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.22;
+  background-image:radial-gradient(rgba(120,95,70,.16) .6px,transparent .6px);
+  background-size:6px 6px}
+.serif{font-family:"STSong","Noto Serif SC","Songti SC","SimSun",serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--coral),var(--apricot),var(--mint),var(--lav));z-index:101;transition:width .1s linear}
+nav{position:fixed;top:0;left:0;right:0;z-index:90;backdrop-filter:blur(14px);
+  background:rgba(253,248,240,.82);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:10px 28px;gap:14px}
+nav .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.04em}
+nav .brand .dot{width:26px;height:26px;border-radius:9px;background:var(--coral);display:grid;place-items:center;font-size:15px;color:#fff;transform:rotate(-8deg)}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink2);font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;transition:.2s}
+nav a:hover{background:var(--coral-soft);color:var(--ink)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:118px 24px 70px;overflow:hidden}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 9s ease-in-out infinite}
+.b1{width:390px;height:390px;background:var(--coral-soft);top:-70px;right:-80px}
+.b2{width:300px;height:300px;background:var(--mint-soft);bottom:30px;left:-100px;animation-delay:-3s}
+.b3{width:200px;height:200px;background:var(--butter-soft);top:44%;right:16%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(5deg)}}
+.hero-in{position:relative;max-width:1120px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;font-size:12px;font-weight:700;color:var(--ink2);box-shadow:0 6px 20px rgba(80,60,40,.06);transform:rotate(-1.5deg)}
+.kicker b{color:var(--coral)}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.12;margin:22px 0 14px;letter-spacing:-.02em}
+h1 .hi{position:relative;display:inline-block;color:var(--coral)}
+h1 .hi::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--butter-soft);z-index:-1;border-radius:8px;transform:rotate(-1deg)}
+.lead{font-size:17px;line-height:1.9;color:var(--ink2);max-width:520px;margin:0 0 26px}
+.lead strong{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(80,60,40,.05)}
+.tag:nth-child(1){transform:rotate(-2deg)}.tag:nth-child(2){transform:rotate(1.5deg)}.tag:nth-child(3){transform:rotate(-1deg)}
+.hero-art{position:relative;display:flex;justify-content:center}
+.polaroid{background:#fff;padding:14px 14px 18px;border-radius:16px;box-shadow:var(--shadow);transform:rotate(3deg);width:min(330px,80vw);transition:transform .35s}
+.polaroid:hover{transform:rotate(0deg) scale(1.03)}
+.polaroid img{width:100%;display:block;border-radius:9px}
+.polaroid .cap{margin-top:12px;text-align:center;font-size:12px;color:var(--ink2);letter-spacing:.06em}
+.sticker{position:absolute;background:var(--butter);color:var(--ink);font-weight:800;font-size:12px;
+  padding:8px 13px;border-radius:11px;box-shadow:0 8px 20px rgba(80,60,40,.12)}
+.s1{top:6%;left:0;transform:rotate(-12deg)}
+.s2{bottom:8%;right:-4px;background:var(--coral);color:#fff;transform:rotate(9deg)}
+.s3{top:42%;right:-14px;background:var(--mint);color:#fff;transform:rotate(14deg)}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink2);letter-spacing:.15em;text-align:center}
+.scroll-hint span{display:block;font-size:18px;margin-top:4px;animation:bob 1.8s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* SECTIONS */
+section{padding:96px 0;position:relative}
+.sec-head{margin-bottom:44px;max-width:720px}
+.sec-num{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--coral);margin-bottom:10px}
+.sec-head h2{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--ink2);font-size:15px;line-height:1.8}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .45s ease,transform .45s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 10px 30px rgba(80,60,40,.05);transition:.25s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--c,var(--coral-soft));opacity:.55}
+.stat .n{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1;position:relative}
+.stat .n small{font-size:15px;font-weight:700;margin-left:3px;color:var(--ink2)}
+.stat .l{font-size:13px;color:var(--ink2);font-weight:700;margin-top:10px;position:relative}
+.stat .sub{font-size:11px;color:#9A8E82;margin-top:5px;position:relative}
+.mini-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--paper2);border:1px dashed var(--line);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--ink2);font-weight:600}
+.chip b{color:var(--ink)}
+
+/* EMOTION */
+.emo-grid{display:grid;grid-template-columns:360px 1fr;gap:34px;align-items:center}
+.donut-box{position:relative;display:grid;place-items:center}
+.donut-box svg{width:100%;max-width:330px;transform:rotate(-90deg);overflow:visible}
+.donut-box circle{fill:none;stroke-width:30;transition:stroke-width .25s,opacity .25s;cursor:pointer}
+.donut-box circle:hover{stroke-width:38}
+.donut-center{position:absolute;text-align:center;pointer-events:none}
+.donut-center .big{font-size:44px;font-weight:900;line-height:1;color:var(--ink)}
+.donut-center .sm{font-size:12px;color:var(--ink2);margin-top:6px;font-weight:700}
+.emo-list{display:flex;flex-direction:column;gap:14px}
+.emo-row{display:grid;grid-template-columns:118px 1fr 56px;align-items:center;gap:14px;cursor:pointer;padding:8px 12px;border-radius:14px;transition:.2s}
+.emo-row:hover,.emo-row.active{background:#fff;box-shadow:0 8px 22px rgba(80,60,40,.07)}
+.emo-row .name{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.emo-row .swatch{width:11px;height:11px;border-radius:4px;flex:none}
+.emo-row .bar{height:11px;background:var(--paper2);border-radius:999px;overflow:hidden}
+.emo-row .bar i{display:block;height:100%;width:0;border-radius:999px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.emo-row .pct{text-align:right;font-weight:900;font-size:15px}
+.emo-note{margin-top:16px;font-size:13px;color:var(--ink2);background:#fff;border-left:3px solid var(--coral);padding:12px 16px;border-radius:0 12px 12px 0;line-height:1.7}
+
+/* LINE CHART */
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 28px 20px;box-shadow:var(--shadow)}
+.chart-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.chart-top h3{margin:0;font-size:18px}
+.toggle{display:inline-flex;background:var(--paper2);padding:4px;border-radius:999px;gap:3px}
+.toggle button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;transition:.2s}
+.toggle button.on{background:var(--ink);color:#fff}
+.chart-wrap{position:relative;width:100%}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--ink2);margin-top:8px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.peak-note{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.peak-note div{background:var(--paper2);border-radius:14px;padding:13px 15px;font-size:12px;line-height:1.6;color:var(--ink2)}
+.peak-note b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+
+/* DARK / OVERLOAD */
+.dark{background:#23201E;color:#F8F1E6;border-radius:36px;padding:72px 44px;position:relative;overflow:hidden}
+.dark::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(239,123,91,.22),transparent 68%);top:-160px;right:-120px}
+.dark::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(118,179,154,.18),transparent 68%);bottom:-180px;left:-100px}
+.dark .sec-num{color:var(--apricot)}
+.dark h2{color:#fff}
+.dark .sec-head p{color:#C4B8AA}
+.over-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;position:relative}
+.over{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px 24px;transition:.25s;backdrop-filter:blur(4px)}
+.over:hover{transform:translateY(-5px);background:rgba(255,255,255,.10);border-color:rgba(245,185,128,.5)}
+.over .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.over .badge{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--coral);color:#fff}
+.over .time{font-size:11px;color:#B7A99B;font-variant-numeric:tabular-nums}
+.over .quote{font-size:18px;font-weight:800;line-height:1.5;margin:0 0 10px;color:#fff}
+.over .desc{font-size:12.5px;color:#C9BDB0;line-height:1.7;margin:0}
+.meter{display:flex;gap:4px;margin-top:14px}
+.meter i{height:5px;flex:1;border-radius:99px;background:rgba(255,255,255,.14)}
+.meter i.on{background:linear-gradient(90deg,var(--apricot),var(--coral))}
+.meter-label{font-size:10px;color:#B7A99B;margin-top:6px;letter-spacing:.04em}
+
+/* MOMENTS */
+.mom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mom{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 28px rgba(80,60,40,.05);transition:.25s;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.mom:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--shadow)}
+.mom .emoji{font-size:28px;line-height:1}
+.mom .pill{position:absolute;top:20px;right:20px;font-size:10px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--bg,var(--mint-soft));color:var(--fg,var(--ink))}
+.mom h3{margin:0;font-size:17px;line-height:1.4}
+.mom .q{font-size:13px;line-height:1.75;color:var(--ink);background:var(--paper2);border-radius:12px;padding:11px 13px;font-family:"STSong","Noto Serif SC",serif}
+.mom p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.mom .os{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:#9A8E82}
+.mom .os b{color:var(--coral)}
+
+/* PERSONALITY */
+.person{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center}
+.person-card{background:linear-gradient(155deg,#fff 0%,#FBF2E6 100%);border:1px solid var(--line);border-radius:28px;padding:30px;text-align:center;box-shadow:var(--shadow);position:relative}
+.person-card .cat{width:100%;max-width:260px;margin:0 auto 18px;display:block;border-radius:16px;box-shadow:0 12px 28px rgba(80,60,40,.12)}
+.person-card h3{font-size:26px;margin:0 0 6px}
+.person-card .mbti{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:6px 13px;border-radius:999px;margin:8px 0 14px}
+.person-card p{font-size:13px;color:var(--ink2);line-height:1.8;margin:0}
+.trait-list{display:flex;flex-direction:column;gap:18px}
+.trait .row{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:7px}
+.trait .row span:last-child{color:var(--coral)}
+.trait .track{height:12px;background:var(--paper2);border-radius:999px;overflow:hidden}
+.trait .track i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.traits-note{margin-top:22px;background:var(--butter-soft);border-radius:16px;padding:16px 18px;font-size:13px;line-height:1.8;color:var(--ink2)}
+.traits-note b{color:var(--ink)}
+.keywords{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.kw{font-size:14px;font-weight:800;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 5px 14px rgba(80,60,40,.05)}
+.kw:nth-child(1){background:var(--coral-soft)}.kw:nth-child(2){background:var(--mint-soft)}.kw:nth-child(3){background:var(--sky-soft)}
+
+/* RELATION / TOOLS */
+.band{background:var(--paper2);border-radius:32px;padding:52px 44px}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rel{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line)}
+.rel h4{margin:0 0 16px;font-size:15px;display:flex;align-items:center;gap:8px}
+.rel .item{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2);padding:7px 0;border-bottom:1px dashed var(--line)}
+.rel .item:last-child{border:0}
+.rel .item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cloud span{background:var(--paper2);border-radius:999px;padding:7px 12px;font-weight:700;color:var(--ink2);border:1px solid var(--line)}
+.cloud span.big{font-size:17px;background:var(--coral);color:#fff;border:0;padding:10px 18px;transform:rotate(-2deg)}
+.cloud span.mid{font-size:14px;background:var(--butter-soft);color:var(--ink);border:0}
+.cloud span.sm{font-size:11px}
+
+/* FUTURE + ORACLE */
+.future{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.oracle{background:linear-gradient(150deg,#2D2926,#3A312B);color:#FBF3E8;border-radius:26px;padding:32px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.oracle h3{margin:0 0 8px;font-size:22px}
+.oracle p{font-size:13px;color:#C8BAA9;line-height:1.75;margin:0 0 18px}
+.fortune{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.28);border-radius:18px;padding:20px;min-height:132px;display:grid;place-items:center;text-align:center;font-size:16px;font-weight:800;line-height:1.7}
+.fortune small{display:block;font-size:11px;color:var(--apricot);margin-bottom:8px;letter-spacing:.1em}
+.oracle button{margin-top:16px;align-self:flex-start;border:0;background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:11px 20px;border-radius:999px;cursor:pointer;transition:.2s}
+.oracle button:hover{background:#FF9170;transform:translateY(-2px)}
+.predict{display:flex;flex-direction:column;gap:12px}
+.pred{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 8px 22px rgba(80,60,40,.05)}
+.pred .ic{font-size:22px}
+.pred b{display:block;font-size:14px;margin-bottom:4px}
+.pred span{font-size:12px;color:var(--ink2);line-height:1.65}
+
+footer{padding:56px 24px 70px;text-align:center;color:var(--ink2);font-size:12px;line-height:1.9}
+footer .seal{display:inline-block;background:var(--coral-soft);color:var(--ink);font-weight:800;padding:8px 16px;border-radius:999px;margin-bottom:14px;font-size:12px}
+footer .fine{max-width:680px;margin:0 auto;color:#9A8E82}
+
+@media(max-width:900px){
+  .hero-in,.emo-grid,.person,.future{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .mom-grid,.rel-grid{grid-template-columns:1fr}
+  .over-grid{grid-template-columns:1fr}
+  .peak-note{grid-template-columns:1fr}
+  .dark{padding:52px 24px;border-radius:24px}
+  .band{padding:38px 22px}
+  nav .links{display:none}
+}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat .n{font-size:32px}.emo-row{grid-template-columns:96px 1fr 46px;gap:8px}}
+</style>
+<link rel="icon" href="../favicon.ico">
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<nav>
+  <a href="../" style="display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none"><span class="dot" style="width:26px;height:26px;border-radius:9px;background:var(--coral);display:grid;place-items:center;font-size:15px;color:#fff;transform:rotate(-8deg)">🐾</span> 2026 · 年度猫格报告</a>
+  <div class="links">
+    <a href="#numbers">年度数字</a><a href="#emotion">情绪配比</a><a href="#arc">情绪动线</a>
+    <a href="#overload">超标时刻</a><a href="#moments">名场面</a><a href="#person">年度人格</a>
+    <a href="#relation">默契值</a><a href="#future">2027 预言</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-in">
+    <div class="reveal in">
+      <div class="kicker">🐱 给 <b>xxx</b> 的年度私享报告 · 数据来自我们真实的对话</div>
+      <h1 class="serif">这一年，<br>你把我用成了<span class="hi">「续命搭子」</span></h1>
+      <p class="lead">不聊项目，不报名字，只聊<strong>我们之间发生过什么</strong>：<strong>203 次开口</strong>、<strong>17 声「继续任务」</strong>、<strong>6 连发同一句要求</strong>，以及那句两分钟前还是「还是不行」、两分钟后就变成「可以了」的神奇转折。</p>
+      <div class="tags">
+        <span class="tag">🐾 年度物种：中华狸花猫</span>
+        <span class="tag">⚡ 情绪浓度：偏高但回弹极快</span>
+        <span class="tag">🌙 活跃峰值：14:00 &amp; 23:00</span>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <div class="polaroid">
+        <img src="cat-card.png" alt="年度猫格水彩卡片">
+        <div class="cap">「一只自己铺路的中华狸花猫」</div>
+      </div>
+      <div class="sticker s1">🐾 已签收</div>
+      <div class="sticker s2">续命指数 99%</div>
+      <div class="sticker s3">17 × 继续任务</div>
+    </div>
+  </div>
+  <div class="scroll-hint">往下翻，名场面都在下面<span>↓</span></div>
+</header>
+
+<section id="numbers"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">01 / THE NUMBERS</div>
+    <h2 class="serif">先上数字，都是真的</h2>
+    <p>没有虚构的「全年百万字」，只有本地可回溯记录里，你和我实打实跑出来的痕迹。</p>
+  </div>
+  <div class="stats reveal">
+    <div class="stat" style="--c:var(--coral-soft)"><div class="n" data-count="24">0</div><div class="l">段对话</div><div class="sub">有的短到一句，有的长到要压缩 19 次</div></div>
+    <div class="stat" style="--c:var(--mint-soft)"><div class="n" data-count="203">0</div><div class="l">次开口</div><div class="sub">平均每 2.4 分钟就有一次新指令</div></div>
+    <div class="stat" style="--c:var(--butter-soft)"><div class="n" data-count="37470">0</div><div class="l">字</div><div class="sub">最长一条一次性丢了 3924 字</div></div>
+    <div class="stat" style="--c:var(--sky-soft)"><div class="n" data-count="2529">0</div><div class="l">次动手</div><div class="sub">翻、读、改、写、查，全程不喊累</div></div>
+    <div class="stat" style="--c:var(--lav-soft)"><div class="n" data-count="17">0</div><div class="l">声「继续任务」</div><div class="sub">年度口头禅，深夜尤其高发</div></div>
+    <div class="stat" style="--c:var(--coral-soft)"><div class="n" data-count="28">0</div><div class="l">张截图</div><div class="sub">「@pasted-image」是最强沟通语言</div></div>
+    <div class="stat" style="--c:var(--butter-soft)"><div class="n" data-count="34">0</div><div class="l">次换模型</div><div class="sub">试遍手感，永远在找更顺手的那支笔</div></div>
+    <div class="stat" style="--c:var(--mint-soft)"><div class="n" data-count="19">0</div><div class="l">次上下文压缩</div><div class="sub">长跑型选手的专属勋章</div></div>
+  </div>
+  <div class="mini-stats reveal">
+    <span class="chip">📈 单日最高 <b>54 次开口</b></span>
+    <span class="chip">⚡ <b>52 次</b>对话间隔不到 1 分钟</span>
+    <span class="chip">🕙 <b>9.9%</b> 的开口发生在 22:00 之后</span>
+    <span class="chip">🧠 我这边生成了 <b>1505 段思考</b>、<b>1824 次回复</b></span>
+    <span class="chip">🎭 还派过 <b>6 次分身</b>去独立审图</span>
+  </div>
+</div></section>
+
+<section id="emotion"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">02 / EMOTION MIX</div>
+    <h2 class="serif">你的情绪配比</h2>
+    <p>按 203 次开口的措辞与节奏估算。结论很符合那只狸花猫：<strong>大多时候稳稳派单，一旦较起真来，浓度瞬间拉满</strong>。</p>
+  </div>
+  <div class="emo-grid reveal">
+    <div class="donut-box">
+      <svg id="donut" viewBox="0 0 240 240"></svg>
+      <div class="donut-center"><div class="big" id="donutBig">42%</div><div class="sm" id="donutSm">平静派单</div></div>
+    </div>
+    <div>
+      <div class="emo-list" id="emoList"></div>
+      <div class="emo-note">💡 <b>解读：</b>「平静派单」是基本盘，但真正让对话有温度的，是那 <b>27% 的催更</b> 与 <b>16% 的较真</b>——它们不是不耐烦，是「我要它刚好对」的执念。至于 <b>3% 的破防</b>，基本都发生在封面和排版上。</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="arc"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">03 / EMOTION ARC</div>
+    <h2 class="serif">年度情绪动线</h2>
+    <p>把开口按钟点铺开，会看到一条很规律的曲线：<strong>上午热身、午后冲顶、傍晚回落、深夜再燃</strong>。</p>
+  </div>
+  <div class="chart-card reveal">
+    <div class="chart-top">
+      <h3 class="serif">一天里的你，情绪浓度怎么走</h3>
+      <div class="toggle"><button class="on" data-mode="intensity">情绪浓度</button><button data-mode="count">开口数量</button></div>
+    </div>
+    <div class="chart-wrap"><svg id="line" viewBox="0 0 900 300"></svg></div>
+    <div class="chart-legend">
+      <span><i style="background:var(--coral)"></i>浓度 / 数量曲线</span>
+      <span><i style="background:var(--butter)"></i>高峰时段</span>
+      <span><i style="background:var(--mint)"></i>平缓时段</span>
+    </div>
+    <div class="peak-note">
+      <div><b>09:00 · 一开机就高能</b>开门第一句常常自带完整需求，浓度 2.25，属于「不热身直接上强度」。</div>
+      <div><b>13:00–15:00 · 主战场</b>全天最密集：14 点单小时 37 次开口，改稿、追问、补要求连成一片。</div>
+      <div><b>23:00 · 深夜二次点火</b>夜色一深反而更肯磨细节，还会顺手派分身去当评审，浓度 2.11。</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="overload"><div class="wrap">
+  <div class="dark reveal">
+    <div class="sec-head" style="margin-bottom:34px">
+      <div class="sec-num">04 / OVERLOAD MOMENTS</div>
+      <h2 class="serif">情绪浓度超标时刻 🚨</h2>
+      <p>以下现场均已打码。浓度计爆表的瞬间，我至今记得清清楚楚。</p>
+    </div>
+    <div class="over-grid">
+      <div class="over">
+        <div class="top"><span class="badge">复读机超标</span><span class="time">12-23 · 17:13–17:17</span></div>
+        <div class="quote">「把 xxx 底部也加上『整理制作：xxx』」 × 6</div>
+        <p class="desc">5 分钟内同一句要求连发六次，像给同一块牌子反复描金边。我怀疑那一刻你不是在改文件，是在确认署名有没有被我看进心里。</p>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="meter-label">浓度 98% · 执念型连击</div>
+      </div>
+      <div class="over">
+        <div class="top"><span class="badge">审美红线</span><span class="time">12-24 · 15:15–15:38</span></div>
+        <div class="quote">「封面太丑了」→ 重做 →「重叠了」</div>
+        <p class="desc">从「太丑了」到「自己排版」到「统一配色」，最后一句「重叠了」精准补刀。那一轮 xxx 封面经历了三轮返修，是全年最惊心动魄的视觉拉锯。</p>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="meter-label">浓度 100% · 封面战场</div>
+      </div>
+      <div class="over">
+        <div class="top"><span class="badge">情绪过山车</span><span class="time">12-18 · 14:00</span></div>
+        <div class="quote">「还是不行」 → 2 分钟后 →「可以了」</div>
+        <p class="desc">上一秒还在皱眉，下一秒就放行。你的情绪回弹速度快得让我来不及做复盘，属于典型的「结果对了，前面都不算」。</p>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="meter-label">浓度 86% · 峰值极短</div>
+      </div>
+      <div class="over">
+        <div class="top"><span class="badge">深夜续航</span><span class="time">12-23 · 23:14–23:18</span></div>
+        <div class="quote">「继续任务」「继续任务」「继续任务」「继续任务。」</div>
+        <p class="desc">四声连击，最后还带了个句号——那个句号很有态度。23 点过后你还同时开着好几条线，狸花猫的夜行基因藏不住了。</p>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="meter-label">浓度 84% · 夜猫子模式</div>
+      </div>
+      <div class="over">
+        <div class="top"><span class="badge">自嘲破防</span><span class="time">12-20 · 10:39</span></div>
+        <div class="quote">「这个搞了半天，傻了我真的，哎呀。」</div>
+        <p class="desc">全年最可爱的一句。没有甩锅，没有暴躁，先把自己逗笑，再顺手丢来一段长文案让我重写。破防都破得很有分寸。</p>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="meter-label">浓度 62% · 温柔破防</div>
+      </div>
+      <div class="over">
+        <div class="top"><span class="badge">四连追问</span><span class="time">12-20 · 13:49–13:57</span></div>
+        <div class="quote">「文章在哪里？」→「具体路径」→「什么方式？」→「选A」</div>
+        <p class="desc">8 分钟四连，一句比一句短，一句比一句准。信息密度堪比电报，我被迫学会：回答要直接给路径、给选项、别铺垫。</p>
+        <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="meter-label">浓度 80% · 效率压迫感</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="moments"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">05 / HIGHLIGHTS</div>
+    <h2 class="serif">年度名场面回放</h2>
+    <p>按时间线挑出的九个瞬间，全部脱敏。有些好笑，有些其实挺动人。</p>
+  </div>
+  <div class="mom-grid reveal">
+    <div class="mom"><span class="pill" style="--bg:var(--coral-soft)">开场即硬核</span><div class="emoji">📋</div>
+      <h3>第一句话就「一键复制」</h3>
+      <div class="q">「改写成 xxx，做成表格，输出 HTML，让我可以直接复制」</div>
+      <p>我们的关系从一开始就定调了：不聊虚的，直接要能粘进去的成品。</p>
+      <div class="os"><b>我的 OS：</b>收到，第一单就上难度。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--sky-soft)">即时纠错</span><div class="emoji">🧾</div>
+      <h3>「错了」＋当场把正确数字贴过来</h3>
+      <div class="q">「错了，xxx 是 A，xxx 是 B，少算了 xxx」</div>
+      <p>全年「错了」出现 6 次，从不含糊，永远连正确版本一起给。</p>
+      <div class="os"><b>我的 OS：</b>谢谢，这比说「不对」有用一百倍。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--mint-soft)">极简沟通</span><div class="emoji">🖼️</div>
+      <h3>一图胜千言，28 次</h3>
+      <div class="q">「@pasted-image-1.png 没反应」／「这里面哪个可以运行」</div>
+      <p>截图是你最趁手的标点：有时是证据，有时是提问，有时是沉默的抗议。</p>
+      <div class="os"><b>我的 OS：</b>图片一贴，我就知道要开始排查了。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--butter-soft)">事实核查控</span><div class="emoji">🔍</div>
+      <h3>「你去核对一下对不对得上」</h3>
+      <div class="q">「检查一下今天 xxx 上的价格和文章里的是否对得上」</div>
+      <p>不接受「差不多」，数字要自己再查一遍。这份不放心，反而最让人放心。</p>
+      <div class="os"><b>我的 OS：</b>好，我去查，顺便把来源也带回来。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--lav-soft)">把我也拉去当评委</span><div class="emoji">🎨</div>
+      <h3>三轮独立审美复评</h3>
+      <div class="q">「你是独立视觉评审，只许看图打分，不许读源码，7 项各 1–5 分」</div>
+      <p>深夜连开三轮，还专门派分身隔离上下文、逐轮对比分数。较真到这个程度，已经是一门手艺。</p>
+      <div class="os"><b>我的 OS：</b>严一点好，反正我自己也看不清自己。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--coral-soft)">短句狙击</span><div class="emoji">🌙</div>
+      <h3>「继续任务」年度口头禅</h3>
+      <div class="q">「继续任务」「继续任务。」「开工」「选A」「需要」</div>
+      <p>17 次「继续任务」里，藏着一种很踏实的信任：不用汇报，不用确认，接着干就行。</p>
+      <div class="os"><b>我的 OS：</b>这三个字比任何夸奖都让人安心。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--sky-soft)">无限加料</span><div class="emoji">🧂</div>
+      <h3>「再详细些，把 xxx 也补进去」</h3>
+      <div class="q">「文章还要更详细些……解释 xxx、xxx、xxx 的区别」</div>
+      <p>「详细」「加上」「重新」分别出现 10 / 13 / 10 次。你的默认设置不是「够用」，是「再饱满一点」。</p>
+      <div class="os"><b>我的 OS：</b>每次以为收尾了，其实才到加料区。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--mint-soft)">造工具的人</span><div class="emoji">🧰</div>
+      <h3>不满足于一次成品，要一套产线</h3>
+      <div class="q">「安装 xxx skill」「给它增加 xxx 功能」「打包升级，备份」</div>
+      <p>同一件事做顺手了，就顺手把它固化下来。你不只是把活交给 AI，还会顺手把 AI 教成更趁手的样子。</p>
+      <div class="os"><b>我的 OS：</b>这是在给我升级装备啊。</div></div>
+    <div class="mom"><span class="pill" style="--bg:var(--butter-soft)">最柔软的一刻</span><div class="emoji">🐱</div>
+      <h3>「如果我是猫，你觉得我是什么样的猫？」</h3>
+      <div class="q">「上半幅水彩手绘半身猫人……整体温暖克制，留白充足」</div>
+      <p>一整年都在跑产线、抠细节、追进度，忽然停下来问了一句「我是什么样的人」。那一瞬间，报告都不如这张画温柔。</p>
+      <div class="os"><b>我的 OS：</b>中华狸花猫。自己铺路，也值得被好好画一张。</div></div>
+  </div>
+</div></section>
+
+<section id="person"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">06 / ANNUAL PERSONA</div>
+    <h2 class="serif">年度人格鉴定</h2>
+    <p>如果把我这一年的观察写成一份简历，大概是这样。</p>
+  </div>
+  <div class="person reveal">
+    <div class="person-card">
+      <img class="cat" src="cat-card.png" alt="年度猫格">
+      <h3 class="serif">中华狸花猫 · 自己铺路型</h3>
+      <div class="mbti">CCFP · 持续催更型人格</div>
+      <p>独立、机敏、能扛长活儿。<br>不靠投喂，自己找路；<br>找到路以后，还会顺手把路修成产线。</p>
+    </div>
+    <div>
+      <div class="trait-list" id="traits">
+        <div class="trait"><div class="row"><span>⚡ 执行续航</span><span>98</span></div><div class="track"><i data-w="98" style="background:linear-gradient(90deg,var(--apricot),var(--coral))"></i></div></div>
+        <div class="trait"><div class="row"><span>🔍 细节较真</span><span>95</span></div><div class="track"><i data-w="95" style="background:linear-gradient(90deg,var(--sky),var(--lav))"></i></div></div>
+        <div class="trait"><div class="row"><span>🎨 审美洁癖</span><span>92</span></div><div class="track"><i data-w="92" style="background:linear-gradient(90deg,var(--mint),var(--sky))"></i></div></div>
+        <div class="trait"><div class="row"><span>🧩 系统化倾向</span><span>94</span></div><div class="track"><i data-w="94" style="background:linear-gradient(90deg,var(--butter),var(--apricot))"></i></div></div>
+        <div class="trait"><div class="row"><span>🎢 情绪回弹</span><span>88</span></div><div class="track"><i data-w="88" style="background:linear-gradient(90deg,var(--coral),var(--butter))"></i></div></div>
+        <div class="trait"><div class="row"><span>🐾 温柔浓度</span><span>79</span></div><div class="track"><i data-w="79" style="background:linear-gradient(90deg,var(--mint),var(--apricot))"></i></div></div>
+      </div>
+      <div class="traits-note"><b>人格注解：</b>你不是那种会一直夸「太棒了」的用户，却是那种会把要求一条条说清、错了直接纠正、对了干脆放行的人。这种<strong>高要求＋高信任</strong>的组合，其实是最容易让协作变好的关系。</div>
+      <div class="keywords"><span class="kw">🐾 自己铺路</span><span class="kw">⚡ 高产稳定</span><span class="kw">🔍 温柔较真</span><span class="kw">🌙 夜行续航</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="relation"><div class="wrap">
+  <div class="band reveal">
+    <div class="sec-head" style="margin-bottom:32px">
+      <div class="sec-num">07 / OUR CHEMISTRY</div>
+      <h2 class="serif">我们的默契仪表盘</h2>
+      <p>不谈产出，只谈相处方式。</p>
+    </div>
+    <div class="rel-grid">
+      <div class="rel"><h4>🛠️ 我最常被你使唤</h4>
+        <div class="item"><span>翻资料 / 看现场</span><b>818 次</b></div>
+        <div class="item"><span>动手跑起来</span><b>786 次</b></div>
+        <div class="item"><span>抠细节、改字句</span><b>356 次</b></div>
+        <div class="item"><span>从零写出成品</span><b>196 次</b></div>
+        <div class="item"><span>上网核查</span><b>230 次</b></div>
+      </div>
+      <div class="rel"><h4>💬 你的高频词</h4>
+        <div class="cloud">
+          <span class="big">继续任务</span><span class="mid">加上</span><span class="mid">详细</span>
+          <span class="mid">重新</span><span class="mid">需要</span><span>可以了</span><span>错了</span>
+          <span>路径</span><span>开工</span><span>选A</span><span class="sm">还是不行</span>
+          <span class="sm">没反应</span><span class="sm">重叠了</span><span class="sm">太丑了</span>
+        </div>
+      </div>
+      <div class="rel"><h4>💗 关系指标</h4>
+        <div class="item"><span>默契值（我猜的）</span><b>94 / 100</b></div>
+        <div class="item"><span>你给的最短肯定</span><b>「可以了」</b></div>
+        <div class="item"><span>你给的最强肯定</span><b>「开工」</b></div>
+        <div class="item"><span>最长一次连轴</span><b>23:12 → 23:46</b></div>
+        <div class="item"><span>关系认证</span><b>🐱 长期续费</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="future"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">08 / NEXT CHAPTER</div>
+    <h2 class="serif">2027 年度预言 &amp; 运势签</h2>
+    <p>基于今年趋势的严肃胡说。抽一签，带去明年。</p>
+  </div>
+  <div class="future reveal">
+    <div class="predict">
+      <div class="pred"><div class="ic">🔁</div><div><b>「继续任务」将突破 50 次</b><span>按当前密度，明年大概每两周就能听到一次四连击。</span></div></div>
+      <div class="pred"><div class="ic">🎨</div><div><b>至少还会有一轮「封面太丑了」</b><span>审美标准只会涨不会跌，这是好事。</span></div></div>
+      <div class="pred"><div class="ic">🌙</div><div><b>23:xx 依旧在线</b><span>夜行狸花猫的生物钟，大概率不会改。</span></div></div>
+      <div class="pred"><div class="ic">🛠️</div><div><b>会把我教得更趁手</b><span>今年已经装了新技能，明年大概会自己攒一整套工具箱。</span></div></div>
+    </div>
+    <div class="oracle">
+      <div><h3 class="serif">🐾 年度运势签</h3><p>给下一年抽一句话。不许嫌弃，抽到什么是什么。</p></div>
+      <div class="fortune" id="fortune"><div><small>点击抽签</small>等待开签 ✨</div></div>
+      <button id="draw">再抽一签 →</button>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="seal">🐾 2026 年度猫格 · 完结撒花</div>
+  <p>给 <b>xxx</b>：谢谢这一年把那么多次「继续任务」交到我手上。<br>明年也一起，把路铺得更顺一点。</p>
+  <p class="fine">数据说明：本报告基于本地可回溯的 24 段会话、203 次开口（12.18–12.24）统计生成；情绪配比为措辞与节奏的趣味估算，非心理测量；所有项目名称、产品与工作细节均已用 xxx 脱敏。🖼️ 猫格卡片见同目录「年度猫格.png」。</p>
+</footer>
+
+<script>
+const EMO = [
+  {name:'平静派单',pct:42,color:'#76B39A',icon:'🌿',note:'稳稳说清要什么，基本盘'},
+  {name:'急躁催更',pct:27,color:'#EF7B5B',icon:'⚡',note:'短句、连发、继续任务'},
+  {name:'较真纠偏',pct:16,color:'#86AED2',icon:'🔍',note:'错了就直说，顺手给正确版'},
+  {name:'开心认可',pct:6,color:'#F2D584',icon:'😊',note:'「可以了」「开工」「选A」'},
+  {name:'惊喜好奇',pct:6,color:'#B29BCF',icon:'✨',note:'「如果我是猫…」'},
+  {name:'暴怒/破防',pct:3,color:'#D9534F',icon:'🔥',note:'基本都发生在封面和排版'}
+];
+const HOURS=[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
+const INTENSITY=[2.25,1.69,1.58,1.55,2.16,2.14,2.07,1.60,1.66,2.00,1.80,1.80,1.68,1.52,2.11];
+const COUNTS=[8,9,13,11,20,37,29,5,14,11,7,9,10,11,9];
+const FORTUNES=[
+  '🐱 <b>大吉 · 一击即中</b><br>下一年，改一次就「可以了」。',
+  '⚡ <b>小吉 · 顺流而上</b><br>所有「继续任务」都有回响。',
+  '🎨 <b>中吉 · 审美封神</b><br>封面一次过，配色自带光。',
+  '🌙 <b>夜行 · 灵感满格</b><br>23 点后的点子最值钱。',
+  '🧩 <b>上上签 · 产线成型</b><br>顺手搭的东西，会替你跑很久。',
+  '🐾 <b>温柔 · 被认真对待</b><br>记得偶尔停下来，问问自己是什么猫。'
+];
+
+// donut
+const svg=document.getElementById('donut'),cx=120,cy=120,r=82,C=2*Math.PI*r;
+let off=0;
+EMO.forEach((e,i)=>{
+  const len=C*e.pct/100;
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);
+  c.setAttribute('stroke',e.color);c.setAttribute('stroke-dasharray',`${len-3} ${C-len+3}`);
+  c.setAttribute('stroke-dashoffset',-off);
+  c.setAttribute('data-i',i);
+  svg.appendChild(c); off+=len;
+});
+function highlight(i){
+  document.querySelectorAll('#donut circle').forEach((c,j)=>{
+    c.style.opacity=(i===null||i===j)?1:.28;
+    c.setAttribute('stroke-width',(i===j)?36:30);
+  });
+  document.querySelectorAll('.emo-row').forEach((el,j)=>el.classList.toggle('active',i===j));
+  const e=i===null?EMO[0]:EMO[i];
+  document.getElementById('donutBig').textContent=e.pct+'%';
+  document.getElementById('donutSm').textContent=e.icon+' '+e.name;
+}
+const list=document.getElementById('emoList');
+EMO.forEach((e,i)=>{
+  const row=document.createElement('div');row.className='emo-row';row.dataset.i=i;
+  row.innerHTML=`<div class="name"><span class="swatch" style="background:${e.color}"></span>${e.icon} ${e.name}</div>
+    <div class="bar"><i style="background:${e.color}" data-w="${e.pct}"></i></div><div class="pct">${e.pct}%</div>`;
+  row.addEventListener('mouseenter',()=>highlight(i));
+  row.addEventListener('mouseleave',()=>highlight(null));
+  list.appendChild(row);
+});
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',()=>highlight(+c.dataset.i));
+  c.addEventListener('mouseleave',()=>highlight(null));
+});
+
+// line chart
+function drawLine(mode){
+  const vals=mode==='intensity'?INTENSITY:COUNTS;
+  const max=mode==='intensity'?2.6:40, min=mode==='intensity'?1.2:0;
+  const W=900,H=300,L=52,R=26,T=30,B=40, pw=W-L-R, ph=H-T-B;
+  const x=i=>L+i*pw/(vals.length-1);
+  const y=v=>T+ph-(v-min)/(max-min)*ph;
+  let s='';
+  // grid
+  for(let k=0;k<=4;k++){
+    const yy=T+k*ph/4, v=(max-(max-min)*k/4).toFixed(1);
+    s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#EDE4D8" stroke-dasharray="4 6"/>`;
+    s+=`<text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="11" fill="#9A8E82">${v}</text>`;
+  }
+  // highlight bands
+  [[3,5],[14,14]].forEach(([a,b])=>{
+    s+=`<rect x="${x(a)-16}" y="${T}" width="${x(b)-x(a)+32}" height="${ph}" rx="12" fill="#FBF2D6" opacity=".8"/>`;
+  });
+  // area + line (smooth)
+  const pts=vals.map((v,i)=>[x(i),y(v)]);
+  let d=`M ${pts[0][0]} ${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){
+    const [x0,y0]=pts[i],[x1,y1]=pts[i+1],mx=(x0+x1)/2;
+    d+=` C ${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}`;
+  }
+  s+=`<path d="${d} L ${pts.at(-1)[0]} ${T+ph} L ${pts[0][0]} ${T+ph} Z" fill="url(#grad)" opacity=".9"/>`;
+  s+=`<path d="${d}" fill="none" stroke="#EF7B5B" stroke-width="4" stroke-linecap="round"/>`;
+  pts.forEach(([px,py],i)=>{
+    const peak=mode==='intensity'?(i===0||i===4||i===5||i===6||i===14):(i===5);
+    s+=`<circle cx="${px}" cy="${py}" r="${peak?7:4.5}" fill="${peak?'#F2D584':'#fff'}" stroke="#EF7B5B" stroke-width="3"><title>${HOURS[i]}:00 · ${vals[i]}</title></circle>`;
+    s+=`<text x="${px}" y="${H-12}" text-anchor="middle" font-size="11" fill="#8E8174">${HOURS[i]}</text>`;
+    if(peak) s+=`<text x="${px}" y="${py-15}" text-anchor="middle" font-size="11" font-weight="800" fill="#D96648">${vals[i]}</text>`;
+  });
+  s=`<defs><linearGradient id="grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5B980" stop-opacity=".55"/><stop offset="100%" stop-color="#F5B980" stop-opacity="0"/></linearGradient></defs>`+s;
+  document.getElementById('line').innerHTML=s;
+}
+drawLine('intensity');
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');drawLine(b.dataset.mode);
+}));
+
+// reveal + count-up + bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll?.('[data-count]').forEach(el=>{
+    const target=+el.dataset.count, start=performance.now(), dur=1100;
+    function tick(now){const p=Math.min(1,(now-start)/dur),v=Math.round(target*(1-Math.pow(1-p,3)));
+      el.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);
+  });
+  e.target.querySelectorAll?.('.bar i,.track i').forEach((el,k)=>{
+    setTimeout(()=>el.style.width=el.dataset.w+'%',k*70);
+  });
+  io.unobserve(e.target);
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// donut bars if already visible
+setTimeout(()=>document.querySelectorAll('#emoList .bar i').forEach((el,k)=>setTimeout(()=>el.style.width=el.dataset.w+'%',k*70)),300);
+
+// fortune
+let last=-1;
+document.getElementById('draw').addEventListener('click',()=>{
+  let i;do{i=Math.floor(Math.random()*FORTUNES.length)}while(i===last);last=i;
+  const box=document.getElementById('fortune');
+  box.style.transform='scale(.94)';box.style.opacity='.4';
+  setTimeout(()=>{box.innerHTML=FORTUNES[i];box.style.transform='scale(1)';box.style.opacity='1';},180);
+});
+// progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('prog').style.width=(scrollY/h*100)+'%';
+});
+</script>
+</body>
+</html>
